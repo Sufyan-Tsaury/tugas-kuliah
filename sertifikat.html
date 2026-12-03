@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Certifications, Awards & Training Archive — Sufyan Tsaury." />
   <meta name="author" content="Sufyan Tsaury" />
-  <title>Certifications & Awards — Sufyan Tsaury</title>
+  <title>Certifications & Awards - Sufyan Tsaury</title>
 
   <!-- Font: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -74,33 +74,16 @@
     }
   </style>
 </head>
-<body class="bg-[#fafafa] text-neutral-900 font-sans antialiased min-h-screen pb-32 overflow-x-hidden">
+<body class="bg-[#fafafa] text-neutral-900 font-sans antialiased min-h-screen py-10 sm:py-14 lg:py-20 px-4 sm:px-8 relative pb-32 overflow-x-hidden">
 
-  <!-- ==================== STICKY TOP BAR ==================== -->
-  <nav aria-label="Primary Top Navigation" class="sticky top-0 z-40 bg-[#fafafa]/85 backdrop-blur-md border-b border-neutral-200/80">
-    <div class="w-full max-w-2xl lg:max-w-3xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-4">
-      <a href="index.html" class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold tracking-tight text-neutral-950 hover:text-neutral-600 transition-colors">
-        <span class="w-6 h-6 rounded-full bg-neutral-950 text-white text-[11px] font-bold flex items-center justify-center">ST</span>
-        <span>Sufyan Tsaury</span>
-      </a>
-
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <a href="index.html" class="px-3 py-1.5 rounded-full text-xs font-semibold text-neutral-600 hover:text-neutral-950 hover:bg-neutral-200/60 transition-colors">
-          Home
-        </a>
-        <a href="index.html#projects" class="hidden min-[420px]:inline-flex px-3 py-1.5 rounded-full text-xs font-semibold text-neutral-600 hover:text-neutral-950 hover:bg-neutral-200/60 transition-colors">
-          Projects
-        </a>
-        <a href="sertifikat.html" aria-current="page" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-neutral-950 text-white shadow-2xs">
-          <i data-lucide="award" class="w-3.5 h-3.5"></i>
-          <span>Certificates</span>
-        </a>
-      </div>
-    </div>
-  </nav>
+  <!-- ==================== ANIMATED CANVAS DOTS BACKGROUND ==================== -->
+  <div class="absolute inset-x-0 top-0 h-[380px] overflow-hidden pointer-events-none z-0">
+    <canvas id="heroDotsCanvas" class="w-full h-full opacity-75"></canvas>
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#fafafa]"></div>
+  </div>
 
   <!-- MAIN WRAPPER -->
-  <main class="w-full max-w-2xl lg:max-w-3xl mx-auto px-4 sm:px-8 pt-8 sm:pt-12 space-y-8 sm:space-y-10">
+  <main class="w-full max-w-2xl lg:max-w-3xl mx-auto space-y-8 sm:space-y-10 relative z-10">
 
     <!-- ================= 1. HEADER & FILTER ================= -->
     <header class="space-y-4">
@@ -109,7 +92,7 @@
           <i data-lucide="shield-check" class="w-3.5 h-3.5 text-neutral-900"></i>
           <span>Verified Credentials Archive</span>
         </div>
-        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-neutral-950 leading-tight">
+        <h1 class="text-2xl min-[400px]:text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-950 leading-tight">
           Certificates & Awards
         </h1>
         <p class="text-xs sm:text-sm text-neutral-600 max-w-xl leading-relaxed">
@@ -235,107 +218,37 @@
       </article>
 
     </section>
-
-    <!-- ================= 3. COMPETENCY BREAKDOWN (EVTRA ACADEMY) ================= -->
-    <section class="bg-white border border-neutral-200/90 rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xs">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 border-b border-neutral-100 pb-3">
-        <div>
-          <h2 class="font-extrabold text-sm sm:text-base text-neutral-950">
-            SKKNI No. 183/2016 Competency Units — EVTRA Academy
-          </h2>
-          <p class="text-xs text-neutral-500">Certificate No. PS-PBK/ADM/2026/11/100477 · Total 16 JPL</p>
-        </div>
-        <span class="self-start sm:self-center text-[11px] font-bold bg-neutral-100 text-neutral-800 px-2.5 py-1 rounded-full">
-          8 Accredited Units
-        </span>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-        <div class="p-2.5 rounded-xl bg-neutral-50 border border-neutral-200/70 flex items-start justify-between gap-2">
-          <div>
-            <p class="font-bold text-neutral-900">Electronic Documents & Letters</p>
-            <p class="text-[11px] font-mono text-neutral-500">N.821100.060.01</p>
-          </div>
-          <span class="text-[10px] font-bold text-neutral-600 bg-white border border-neutral-200 px-2 py-0.5 rounded-md whitespace-nowrap">2 JPL</span>
-        </div>
-
-        <div class="p-2.5 rounded-xl bg-neutral-50 border border-neutral-200/70 flex items-start justify-between gap-2">
-          <div>
-            <p class="font-bold text-neutral-900">Standard Operating Procedures (SOP)</p>
-            <p class="text-[11px] font-mono text-neutral-500">M.70SDM01.013.2</p>
-          </div>
-          <span class="text-[10px] font-bold text-neutral-600 bg-white border border-neutral-200 px-2 py-0.5 rounded-md whitespace-nowrap">2 JPL</span>
-        </div>
-
-        <div class="p-2.5 rounded-xl bg-neutral-50 border border-neutral-200/70 flex items-start justify-between gap-2">
-          <div>
-            <p class="font-bold text-neutral-900">Archive & Record Management</p>
-            <p class="text-[11px] font-mono text-neutral-500">N.821100.073.02</p>
-          </div>
-          <span class="text-[10px] font-bold text-neutral-600 bg-white border border-neutral-200 px-2 py-0.5 rounded-md whitespace-nowrap">2 JPL</span>
-        </div>
-
-        <div class="p-2.5 rounded-xl bg-neutral-50 border border-neutral-200/70 flex items-start justify-between gap-2">
-          <div>
-            <p class="font-bold text-neutral-900">Office OHS (K3 Perkantoran)</p>
-            <p class="text-[11px] font-mono text-neutral-500">N.821100.075.02</p>
-          </div>
-          <span class="text-[10px] font-bold text-neutral-600 bg-white border border-neutral-200 px-2 py-0.5 rounded-md whitespace-nowrap">2 JPL</span>
-        </div>
-
-        <div class="p-2.5 rounded-xl bg-neutral-50 border border-neutral-200/70 flex items-start justify-between gap-2">
-          <div>
-            <p class="font-bold text-neutral-900">Annual Budget Preparation</p>
-            <p class="text-[11px] font-mono text-neutral-500">N.821100.070.01</p>
-          </div>
-          <span class="text-[10px] font-bold text-neutral-600 bg-white border border-neutral-200 px-2 py-0.5 rounded-md whitespace-nowrap">2 JPL</span>
-        </div>
-
-        <div class="p-2.5 rounded-xl bg-neutral-50 border border-neutral-200/70 flex items-start justify-between gap-2">
-          <div>
-            <p class="font-bold text-neutral-900">Financial Statement Preparation</p>
-            <p class="text-[11px] font-mono text-neutral-500">N.821100.071.01</p>
-          </div>
-          <span class="text-[10px] font-bold text-neutral-600 bg-white border border-neutral-200 px-2 py-0.5 rounded-md whitespace-nowrap">2 JPL</span>
-        </div>
-
-        <div class="p-2.5 rounded-xl bg-neutral-50 border border-neutral-200/70 flex items-start justify-between gap-2">
-          <div>
-            <p class="font-bold text-neutral-900">Petty Cash Management</p>
-            <p class="text-[11px] font-mono text-neutral-500">N.821100.065.02</p>
-          </div>
-          <span class="text-[10px] font-bold text-neutral-600 bg-white border border-neutral-200 px-2 py-0.5 rounded-md whitespace-nowrap">2 JPL</span>
-        </div>
-
-        <div class="p-2.5 rounded-xl bg-neutral-50 border border-neutral-200/70 flex items-start justify-between gap-2">
-          <div>
-            <p class="font-bold text-neutral-900">Petty Cash Reporting</p>
-            <p class="text-[11px] font-mono text-neutral-500">N.821100.066.02</p>
-          </div>
-          <span class="text-[10px] font-bold text-neutral-600 bg-white border border-neutral-200 px-2 py-0.5 rounded-md whitespace-nowrap">2 JPL</span>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ================= FLOATING DOCK BAR ================= -->
-  <nav aria-label="Quick Navigation" class="dock-safe fixed left-1/2 -translate-x-1/2 z-50 bg-white/90 backdrop-blur-md border border-neutral-200/90 shadow-[0_10px_30px_-5px_rgba(0,0,0,0.1)] rounded-full p-1.5 sm:p-2 flex items-center gap-1.5 sm:gap-2">
-    <a href="index.html" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-neutral-200 bg-white hover:bg-neutral-100 text-neutral-700 hover:text-neutral-950 flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 shadow-2xs" title="Back to Portfolio" aria-label="Back to Portfolio">
+    </main>
+    
+  <!-- ================= FLOATING BOTTOM DOCK BAR (SINGLE NAVIGATION BAR) ================= -->
+  <nav aria-label="Social & Quick Navigation" class="dock-safe fixed left-1/2 -translate-x-1/2 z-50 bg-white/90 backdrop-blur-md border border-neutral-200/90 shadow-[0_10px_30px_-5px_rgba(0,0,0,0.1)] rounded-full p-1.5 sm:p-2 flex items-center gap-1.5 sm:gap-2">
+    <!-- Home -->
+    <a href="index.html" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-neutral-200 bg-white hover:bg-neutral-100 text-neutral-700 hover:text-neutral-950 flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 shadow-2xs" title="Back to Home" aria-label="Back to Home">
       <svg class="w-4 h-4 sm:w-4.5 sm:h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
         <polyline points="9 22 9 12 15 12 15 22"></polyline>
       </svg>
     </a>
 
+    <!-- Certificates (Active State) -->
+    <a href="sertifikat.html" aria-current="page" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-neutral-950 bg-neutral-950 text-white flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 shadow-2xs" title="Certificates & Awards (Current Page)" aria-label="Certificates & Awards">
+      <svg class="w-4 h-4 sm:w-4.5 sm:h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="8" r="6"></circle>
+        <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+      </svg>
+    </a>
+    
+    <!-- Divider -->
     <div class="w-[1px] h-5 bg-neutral-200 mx-0.5"></div>
 
+    <!-- GitHub -->
     <a href="https://github.com/sufyan-Tsaury" target="_blank" rel="noopener noreferrer" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-neutral-200 bg-white hover:bg-neutral-100 text-neutral-700 hover:text-neutral-950 flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 shadow-2xs" title="GitHub" aria-label="GitHub">
       <svg class="w-4 h-4 sm:w-4.5 sm:h-4.5" viewBox="0 0 24 24" fill="currentColor">
         <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
       </svg>
     </a>
 
+    <!-- LinkedIn -->
     <a href="https://www.linkedin.com/in/sufyan-tsaury-undefined-b3a451449/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-neutral-200/90 bg-neutral-100/70 hover:bg-neutral-200/80 flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 shadow-xs" title="LinkedIn" aria-label="LinkedIn">
       <div class="w-7 h-7 sm:w-7.5 sm:h-7.5 rounded-lg bg-neutral-950 text-white flex items-center justify-center shadow-2xs">
         <svg class="w-4 h-4 sm:w-4.5 sm:h-4.5" viewBox="0 0 24 24" fill="currentColor">
@@ -344,6 +257,16 @@
       </div>
     </a>
 
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/piantsa?srtk=M2N2bGV4ZXo0MHhl" target="_blank" rel="noopener noreferrer" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-neutral-200 bg-white hover:bg-neutral-100 text-neutral-700 hover:text-neutral-950 flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 shadow-2xs" title="Instagram" aria-label="Instagram">
+      <svg class="w-4 h-4 sm:w-4.5 sm:h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+      </svg>
+    </a>
+
+    <!-- Email -->
     <a href="mailto:sufyantsaury.id@gmail.com" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-neutral-200 bg-white hover:bg-neutral-100 text-neutral-700 hover:text-neutral-950 flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 shadow-2xs" title="Email" aria-label="Email">
       <svg class="w-4 h-4 sm:w-4.5 sm:h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect width="20" height="16" x="2" y="4" rx="2"></rect>
@@ -467,6 +390,85 @@
         });
       });
     });
+
+    // Animated Dots Canvas
+    (function initHeroDots() {
+      const canvas = document.getElementById('heroDotsCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let width = 0, height = 0, lastWidth = 0;
+      let dots = [];
+      let rafId = null;
+
+      function setup() {
+        const parent = canvas.parentElement;
+        const w = parent.clientWidth;
+        const h = parent.clientHeight;
+        if (!w || !h) return;
+
+        if (w === lastWidth && dots.length) return;
+        lastWidth = w;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = w;
+        height = h;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const gap = w < 640 ? 22 : 24;
+        dots = [];
+        for (let x = gap / 2; x < width; x += gap) {
+          for (let y = gap / 2; y < height; y += gap) {
+            dots.push({
+              x: x,
+              y: y,
+              baseAlpha: Math.random() * 0.16 + 0.05,
+              phase: Math.random() * Math.PI * 2,
+              speed: 0.015 + Math.random() * 0.02
+            });
+          }
+        }
+        if (reduceMotion) render(false);
+      }
+
+      function render(animate) {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < dots.length; i++) {
+          const d = dots[i];
+          if (animate) d.phase += d.speed;
+
+          const pulse = (Math.sin(d.phase) + 1) / 2;
+          const alpha = d.baseAlpha * (0.55 + 0.65 * pulse);
+          const fadeBottom = Math.max(0, 1 - (d.y / height) * 1.15);
+
+          ctx.fillStyle = `rgba(23, 23, 23, ${alpha * fadeBottom * 1.35})`;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, 1.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function loop() {
+        render(true);
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function start() { if (!reduceMotion && rafId === null) loop(); }
+      function stop() { if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; } }
+
+      document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(setup, 150);
+      });
+
+      setup();
+      start();
+    })();
   </script>
 </body>
 </html>
