@@ -411,7 +411,7 @@
                 <span>Live Website</span>
               </a>
               <button type="button" onclick="openAwardModal()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white hover:bg-neutral-100 border border-neutral-200 text-neutral-800 font-bold text-xs transition-colors">
-                <i data-lucide="image/aset/sertifikat_mone.pdf.webp" class="w-3.5 h-3.5 text-neutral-600"></i>
+                <i data-lucide="award" class="w-3.5 h-3.5 text-neutral-600"></i>
                 <span>View Award Credential</span>
               </button>
             </div>
@@ -705,7 +705,18 @@
       </form>
     </div>
     <div class="p-3 sm:p-4 max-h-[65vh] sm:max-h-[75vh] overflow-y-auto">
-      <img src="aset/juara-mone-telkomsel.jpg" alt="1st Place Award M-One Telkomsel Coding Competition 2026 Announcement" fetchpriority="low" loading="lazy" class="w-full rounded-2xl border border-neutral-200" />
+      <img
+        src="aset/sertifikat_mone.pdf.webp"
+        alt="1st Place Award M-One Telkomsel Coding Competition 2026 Announcement"
+        fetchpriority="low"
+        loading="lazy"
+        onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='image/aset/sertifikat_mone.pdf.webp';}else{this.hidden=true;this.nextElementSibling.hidden=false;}"
+        class="w-full rounded-2xl border border-neutral-200"
+      />
+      <div hidden class="p-6 rounded-2xl border border-dashed border-neutral-300 bg-neutral-50 text-center text-xs text-neutral-500 space-y-1">
+        <p class="font-bold text-neutral-800">Sertifikat belum ditemukan</p>
+        <p>Pastikan file <code class="font-mono text-neutral-700">sertifikat_mone.pdf.webp</code> berada di dalam folder <code class="font-mono text-neutral-700">aset/</code>.</p>
+      </div>
       <div class="mt-4 p-3.5 rounded-xl bg-neutral-50 border border-neutral-200 text-xs text-neutral-600 leading-relaxed">
         <p class="font-bold text-neutral-950 mb-1">Project: TobiQuest — Sufyan Tsaury</p>
         <p>M-One Telkomsel Coding Competition 2026: An innovative web-based learning platform for elementary students featuring Telkomsel Lite Mode (&lt;500 KB) and Web Speech AI Mentor.</p>
