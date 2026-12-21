@@ -164,6 +164,19 @@
 </head>
 <body class="bg-[#fafafa] text-neutral-900 font-sans antialiased min-h-screen py-10 sm:py-14 lg:py-20 px-4 sm:px-8 relative pb-32 overflow-x-hidden">
 
+  <!-- ==================== FLOATING LANGUAGE TOGGLE (OPSI B) ==================== -->
+  <button
+    type="button"
+    id="langToggleBtn"
+    onclick="toggleLanguage()"
+    aria-label="Switch language to Indonesian"
+    title="Switch to Indonesian"
+    class="fixed top-4 right-4 sm:top-6 sm:right-6 z-50 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/85 backdrop-blur-md border border-neutral-200/90 hover:border-neutral-400 hover:bg-white text-neutral-900 text-xs font-extrabold tracking-wider shadow-[0_4px_14px_-4px_rgba(0,0,0,0.08)] transition-all duration-200 hover:scale-105 active:scale-95"
+  >
+    <i data-lucide="globe" class="w-3.5 h-3.5 text-neutral-600"></i>
+    <span id="langLabel">ID</span>
+  </button>
+
   <!-- ==================== ANIMATED CANVAS DOTS BACKGROUND ==================== -->
   <div class="absolute inset-x-0 top-0 h-[440px] overflow-hidden pointer-events-none z-0">
     <canvas id="heroDotsCanvas" class="w-full h-full opacity-75"></canvas>
@@ -174,27 +187,9 @@
   <main class="w-full max-w-2xl lg:max-w-3xl mx-auto space-y-10 sm:space-y-12 lg:space-y-14 relative z-10">
 
     <!-- ================= 1. HERO HEADER ================= -->
-    <header class="pt-1">
-      <div class="flex items-start justify-between gap-4 sm:gap-6">
-        <div class="space-y-2 flex-1 min-w-0">
-          <h1 class="text-2xl min-[400px]:text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-neutral-950 leading-tight">
-            Hi, I'm Sufyan
-          </h1>
-          <p class="text-sm min-[400px]:text-base sm:text-lg lg:text-xl text-neutral-600 font-medium leading-snug">
-            Web Developer & Digital Specialist based in Sumedang, Indonesia.
-          </p>
-          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-xs text-neutral-500 font-medium">
-            <span class="flex items-center gap-1.5">
-              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-neutral-500"></i> Sumedang & Remote
-            </span>
-            <span class="hidden sm:inline text-neutral-300">•</span>
-            <span class="flex items-center gap-1.5">
-              <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-neutral-500"></i> UIN SSC & SMKN 7 Garut
-            </span>
-          </div>
-        </div>
-
-        <!-- Circular Portrait Avatar -->
+    <header class="pt-4 sm:pt-2">
+      <div class="flex items-start gap-4 sm:gap-6">
+        <!-- Circular Portrait Avatar (Left) -->
         <div class="relative w-16 h-16 min-[400px]:w-20 min-[400px]:h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 rounded-full overflow-hidden border-2 border-white shadow-md bg-neutral-950 flex items-center justify-center flex-shrink-0">
           <img 
             src="aset/foto-profil.jpg" 
@@ -207,20 +202,39 @@
           />
           <span hidden aria-hidden="true" class="text-white font-extrabold text-lg sm:text-2xl tracking-tight select-none">ST</span>
         </div>
+
+        <!-- Text Content (Right) -->
+        <div class="space-y-1.5 sm:space-y-2 flex-1 min-w-0 pr-16 sm:pr-0">
+          <h1 data-i18n="hero_title" class="text-2xl min-[400px]:text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-neutral-950 leading-tight">
+            Hi, I'm Sufyan
+          </h1>
+          <p data-i18n="hero_subtitle" class="text-sm min-[400px]:text-base sm:text-lg lg:text-xl text-neutral-600 font-medium leading-snug">
+            Tech Enthusiast in Sumedang, Indonesia.
+          </p>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-xs text-neutral-500 font-medium">
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-neutral-500"></i> <span data-i18n="hero_location">Sumedang & Remote</span>
+            </span>
+            <span class="hidden sm:inline text-neutral-300">•</span>
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-neutral-500"></i> UIN SSC & SMKN 7 Garut
+            </span>
+          </div>
+        </div>
       </div>
     </header>
 
     <!-- ================= 2. ABOUT ================= -->
     <section id="about" class="space-y-3">
-      <h2 class="text-xl font-extrabold tracking-tight text-neutral-950">About</h2>
-      <p class="text-neutral-600 text-sm sm:text-base leading-relaxed text-pretty">
+      <h2 data-i18n="about_heading" class="text-xl font-extrabold tracking-tight text-neutral-950">About</h2>
+      <p data-i18n="about_body" class="text-neutral-600 text-sm sm:text-base leading-relaxed text-pretty">
         Combining a strong technical background in computer networking and modern web development (Next.js, React, Supabase) with meticulous precision in academic publishing. Dedicated to building integrated information systems, ultra-fast privacy-first Progressive Web Apps (PWA), interactive WebGIS mapping platforms, and structured academic documentation.
       </p>
     </section>
 
     <!-- ================= 3. WORK EXPERIENCE ================= -->
     <section id="experience" class="space-y-5">
-      <h2 class="text-xl font-extrabold tracking-tight text-neutral-950">Work Experience</h2>
+      <h2 data-i18n="exp_heading" class="text-xl font-extrabold tracking-tight text-neutral-950">Work Experience</h2>
 
       <div class="space-y-6">
         
@@ -231,14 +245,14 @@
           </div>
           <div class="flex-1 space-y-1 min-w-0">
             <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-3">
-              <h3 class="font-bold text-sm text-neutral-900">Freelance Web Developer</h3>
-              <span class="text-xs text-neutral-400 font-medium whitespace-nowrap">2025 - Present</span>
+              <h3 data-i18n="exp1_role" class="font-bold text-sm text-neutral-900">Freelance Web Developer</h3>
+              <span data-i18n="exp1_date" class="text-xs text-neutral-400 font-medium whitespace-nowrap">2025 - Present</span>
             </div>
-            <p class="text-xs text-neutral-500 font-medium">Fullstack Web & Client-Side Solutions · Remote</p>
+            <p data-i18n="exp1_org" class="text-xs text-neutral-500 font-medium">Fullstack Web & Client-Side Solutions · Remote</p>
             <ul class="text-xs text-neutral-600 list-disc list-outside pl-4 space-y-1.5 pt-1.5 leading-relaxed">
-              <li>Architected and deployed high-performance modern web applications using Next.js 15, React 19, Supabase, and Tailwind CSS.</li>
-              <li>Built the <strong>iLoveQyu</strong> Progressive Web App (PWA) with a <em>100% Client-Side</em> zero-server architecture ensuring absolute user privacy.</li>
-              <li>Engineered interactive WebGIS digital map portals leveraging Leaflet.js and spatial demographic GeoJSON datasets.</li>
+              <li data-i18n-html="exp1_b1">Architected and deployed high-performance modern web applications using Next.js 15, React 19, Supabase, and Tailwind CSS.</li>
+              <li data-i18n-html="exp1_b2">Built the <strong>iLoveQyu</strong> Progressive Web App (PWA) with a <em>100% Client-Side</em> zero-server architecture ensuring absolute user privacy.</li>
+              <li data-i18n-html="exp1_b3">Engineered interactive WebGIS digital map portals leveraging Leaflet.js and spatial demographic GeoJSON datasets.</li>
             </ul>
           </div>
         </div>
@@ -250,13 +264,13 @@
           </div>
           <div class="flex-1 space-y-1 min-w-0">
             <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-3">
-              <h3 class="font-bold text-sm text-neutral-900">Web Administrator & Lead Developer</h3>
-              <span class="text-xs text-neutral-400 font-medium whitespace-nowrap">2025 - Present</span>
+              <h3 data-i18n="exp2_role" class="font-bold text-sm text-neutral-900">Web Administrator & Lead Developer</h3>
+              <span data-i18n="exp2_date" class="text-xs text-neutral-400 font-medium whitespace-nowrap">2025 - Present</span>
             </div>
-            <p class="text-xs text-neutral-500 font-medium">Class HK A Portal · UIN Siber Syekh Nurjati Cirebon</p>
+            <p data-i18n="exp2_org" class="text-xs text-neutral-500 font-medium">Class HK A Portal · UIN Siber Syekh Nurjati Cirebon</p>
             <ul class="text-xs text-neutral-600 list-disc list-outside pl-4 space-y-1.5 pt-1.5 leading-relaxed">
-              <li>Developed a centralized academic portal featuring real-time digital attendance tracking and dynamic lecture schedules.</li>
-              <li>Organized and maintained digital course material repositories across 11 subjects powered by Supabase.</li>
+              <li data-i18n-html="exp2_b1">Developed a centralized academic portal featuring real-time digital attendance tracking and dynamic lecture schedules.</li>
+              <li data-i18n-html="exp2_b2">Organized and maintained digital course material repositories across 11 subjects powered by Supabase.</li>
             </ul>
           </div>
         </div>
@@ -268,13 +282,13 @@
           </div>
           <div class="flex-1 space-y-1 min-w-0">
             <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-3">
-              <h3 class="font-bold text-sm text-neutral-900">Academic Typesetting & Manuscript Specialist</h3>
-              <span class="text-xs text-neutral-400 font-medium whitespace-nowrap">2024 - Present</span>
+              <h3 data-i18n="exp3_role" class="font-bold text-sm text-neutral-900">Academic Typesetting & Manuscript Specialist</h3>
+              <span data-i18n="exp3_date" class="text-xs text-neutral-400 font-medium whitespace-nowrap">2024 - Present</span>
             </div>
-            <p class="text-xs text-neutral-500 font-medium">Course Modules, Textbooks & Academic Publishing</p>
+            <p data-i18n="exp3_org" class="text-xs text-neutral-500 font-medium">Course Modules, Textbooks & Academic Publishing</p>
             <ul class="text-xs text-neutral-600 list-disc list-outside pl-4 space-y-1.5 pt-1.5 leading-relaxed">
-              <li>Formatted, typeset, and structured academic textbooks (including <em>Educational Management</em>) for print and classroom delivery.</li>
-              <li>Standardized academic citations, formal documentation layouts, and automated tables of contents following university guidelines.</li>
+              <li data-i18n-html="exp3_b1">Formatted, typeset, and structured academic textbooks (including <em>Educational Management</em>) for print and classroom delivery.</li>
+              <li data-i18n-html="exp3_b2">Standardized academic citations, formal documentation layouts, and automated tables of contents following university guidelines.</li>
             </ul>
           </div>
         </div>
@@ -284,7 +298,7 @@
 
     <!-- ================= 4. EDUCATION ================= -->
     <section id="education" class="space-y-4">
-      <h2 class="text-xl font-extrabold tracking-tight text-neutral-950">Education</h2>
+      <h2 data-i18n="edu_heading" class="text-xl font-extrabold tracking-tight text-neutral-950">Education</h2>
 
       <div class="space-y-3.5">
         
@@ -296,9 +310,9 @@
           <div class="flex-1 min-w-0">
             <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-3">
               <h3 class="font-bold text-sm text-neutral-900">UIN Siber Syekh Nurjati Cirebon</h3>
-              <span class="text-xs text-neutral-400 font-medium whitespace-nowrap">2025 - Present</span>
+              <span data-i18n="edu1_date" class="text-xs text-neutral-400 font-medium whitespace-nowrap">2025 - Present</span>
             </div>
-            <p class="text-xs text-neutral-500 font-medium">Bachelor of Islamic Family Law (Ahwal Syakhshiyyah)</p>
+            <p data-i18n="edu1_major" class="text-xs text-neutral-500 font-medium">Bachelor of Islamic Family Law (Ahwal Syakhshiyyah)</p>
           </div>
         </div>
 
@@ -312,7 +326,7 @@
               <h3 class="font-bold text-sm text-neutral-900">SMK Negeri 7 Garut</h3>
               <span class="text-xs text-neutral-400 font-medium whitespace-nowrap">2022 - 2025</span>
             </div>
-            <p class="text-xs text-neutral-500 font-medium">Computer and Network Engineering (TKJ)</p>
+            <p data-i18n="edu2_major" class="text-xs text-neutral-500 font-medium">Computer and Network Engineering (TKJ)</p>
           </div>
         </div>
 
@@ -321,7 +335,7 @@
 
     <!-- ================= 5. SKILLS (INFINITE MARQUEE) ================= -->
     <section id="skills" class="space-y-3">
-      <h2 class="text-xl font-extrabold tracking-tight text-neutral-950">Skills</h2>
+      <h2 data-i18n="skills_heading" class="text-xl font-extrabold tracking-tight text-neutral-950">Skills</h2>
       
       <div class="marquee-wrapper py-1">
         
@@ -509,8 +523,8 @@
     <!-- ================= 6. COMPETITIONS ================= -->
     <section id="competitions" class="space-y-4">
       <div class="space-y-1">
-        <h2 class="text-xl font-extrabold tracking-tight text-neutral-950">Competitions</h2>
-        <p class="text-xs text-neutral-500">Milestones in M-One web development and coding competitions.</p>
+        <h2 data-i18n="comp_heading" class="text-xl font-extrabold tracking-tight text-neutral-950">Competitions</h2>
+        <p data-i18n="comp_subtitle" class="text-xs text-neutral-500">Milestones in M-One web development and coding competitions.</p>
       </div>
 
       <!-- Card Juara 1 M-One Telkomsel (Monochrome) -->
@@ -521,25 +535,25 @@
           </div>
           <div class="flex-1 space-y-1 min-w-0">
             <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-3">
-              <h3 class="font-extrabold text-sm sm:text-base text-neutral-950">
+              <h3 data-i18n="comp1_title" class="font-extrabold text-sm sm:text-base text-neutral-950">
                 1st Place — M-One Telkomsel Coding Competition 2026
               </h3>
-              <span class="self-start text-[11px] text-white font-bold bg-neutral-950 px-2.5 py-0.5 rounded-full whitespace-nowrap">
+              <span data-i18n="comp1_badge" class="self-start text-[11px] text-white font-bold bg-neutral-950 px-2.5 py-0.5 rounded-full whitespace-nowrap">
                 1st Place
               </span>
             </div>
-            <p class="text-xs font-medium text-neutral-500">Project: TobiQuest · M-One Solution & Telkomsel</p>
-            <p class="text-xs text-neutral-600 leading-relaxed pt-1">
+            <p data-i18n="comp1_meta" class="text-xs font-medium text-neutral-500">Project: TobiQuest · M-One Solution & Telkomsel</p>
+            <p data-i18n-html="comp1_desc" class="text-xs text-neutral-600 leading-relaxed pt-1">
               Awarded first place for engineering an interactive web-based learning platform for elementary school students featuring <em>Telkomsel Lite Mode (&lt;500 KB)</em> for remote 3T regions and real-time <em>Web Speech AI Mentor</em> guidance.
             </p>
             <div class="pt-3 flex flex-wrap items-center gap-2">
               <a href="https://tobiquest.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs transition-colors">
                 <i data-lucide="globe" class="w-3.5 h-3.5"></i>
-                <span>Live Website</span>
+                <span data-i18n="btn_live_website">Live Website</span>
               </a>
               <button type="button" onclick="openAwardModal()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white hover:bg-neutral-100 border border-neutral-200 text-neutral-800 font-bold text-xs transition-colors">
                 <i data-lucide="award" class="w-3.5 h-3.5 text-neutral-600"></i>
-                <span>View Award Credential</span>
+                <span data-i18n="btn_view_award">View Award Credential</span>
               </button>
             </div>
           </div>
@@ -550,8 +564,8 @@
     <!-- ================= 7. SELECTED PROJECTS ================= -->
     <section id="projects" class="space-y-4">
       <div class="space-y-1">
-        <h2 class="text-xl font-extrabold tracking-tight text-neutral-950">Selected Projects</h2>
-        <p class="text-xs text-neutral-500">A curated collection of web applications, document tools, and geospatial mapping platforms.</p>
+        <h2 data-i18n="proj_heading" class="text-xl font-extrabold tracking-tight text-neutral-950">Selected Projects</h2>
+        <p data-i18n="proj_subtitle" class="text-xs text-neutral-500">A curated collection of web applications, document tools, and geospatial mapping platforms.</p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -575,7 +589,7 @@
               </h3>
               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-neutral-400 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0"></i>
             </div>
-            <p class="text-xs text-neutral-500 truncate mt-0.5">
+            <p data-i18n="proj1_desc" class="text-xs text-neutral-500 truncate mt-0.5">
               Interactive elementary learning platform with AI Mentor...
             </p>
           </div>
@@ -586,7 +600,7 @@
           <div class="w-12 h-12 rounded-full bg-white border border-neutral-200/80 flex items-center justify-center flex-shrink-0 overflow-hidden shadow-2xs">
             <img
               src="aset/hka.webp"
-              alt="Logo Web Kelas HK "
+              alt="Logo Web Kelas HK A"
               loading="lazy"
               class="w-full h-full object-cover"
               onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
@@ -600,7 +614,7 @@
               </h3>
               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-neutral-400 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0"></i>
             </div>
-            <p class="text-xs text-neutral-500 truncate mt-0.5">
+            <p data-i18n="proj2_desc" class="text-xs text-neutral-500 truncate mt-0.5">
               Integrated academic portal & digital attendance UIN SSC...
             </p>
           </div>
@@ -625,7 +639,7 @@
               </h3>
               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-neutral-400 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0"></i>
             </div>
-            <p class="text-xs text-neutral-500 truncate mt-0.5">
+            <p data-i18n="proj3_desc" class="text-xs text-neutral-500 truncate mt-0.5">
               Privacy-first client-side PWA for fast PDF processing...
             </p>
           </div>
@@ -650,13 +664,14 @@
               </h3>
               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-neutral-400 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0"></i>
             </div>
-            <p class="text-xs text-neutral-500 truncate mt-0.5">
+            <p data-i18n="proj4_desc" class="text-xs text-neutral-500 truncate mt-0.5">
               Interactive Leaflet.js spatial demography & GeoJSON map...
             </p>
           </div>
         </a>
 
-      <a href="https://greenscope-phi.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card group flex items-center gap-3.5 p-3 rounded-2xl bg-neutral-100/80 hover:bg-neutral-100 border border-neutral-200/80">
+        <!-- PROJECT 5: Green Scope -->
+        <a href="https://greenscope-phi.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card group flex items-center gap-3.5 p-3 rounded-2xl bg-neutral-100/80 hover:bg-neutral-100 border border-neutral-200/80">
           <div class="w-12 h-12 rounded-full bg-white border border-neutral-200/80 flex items-center justify-center flex-shrink-0 overflow-hidden shadow-2xs">
             <img
               src="aset/greenscope.webp"
@@ -674,7 +689,7 @@
               </h3>
               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-neutral-400 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0"></i>
             </div>
-            <p class="text-xs text-neutral-500 truncate mt-0.5">
+            <p data-i18n="proj5_desc" class="text-xs text-neutral-500 truncate mt-0.5">
               Environmental & green spatial monitoring platform...
             </p>
           </div>
@@ -686,9 +701,9 @@
     <!-- ================= 8. CERTIFICATIONS & TRAINING ================= -->
     <section id="certifications" class="space-y-4">
       <div class="flex items-center justify-between gap-2">
-        <h2 class="text-xl font-extrabold tracking-tight text-neutral-950">Certifications & Training</h2>
+        <h2 data-i18n="cert_heading" class="text-xl font-extrabold tracking-tight text-neutral-950">Certifications & Training</h2>
         <a href="sertifikat.html" class="inline-flex items-center gap-1 text-xs font-bold text-neutral-600 hover:text-neutral-950 transition-colors">
-          <span>View Archive</span>
+          <span data-i18n="cert_view_archive">View Archive</span>
           <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
         </a>
       </div>
@@ -701,9 +716,9 @@
             <i data-lucide="file-check-2" class="w-4 h-4"></i>
           </div>
           <div class="flex-1 min-w-0 space-y-0.5">
-            <h4 class="font-bold text-xs sm:text-sm text-neutral-950">Office Administration Competency Certification (16 JPL)</h4>
-            <p class="text-xs text-neutral-500 font-medium">EVTRA Academy · SKKNI No. 183/2016 Standard · March 2026</p>
-            <p class="text-xs text-neutral-600 leading-relaxed pt-0.5">
+            <h4 data-i18n="cert1_title" class="font-bold text-xs sm:text-sm text-neutral-950">Office Administration Competency Certification (16 JPL)</h4>
+            <p data-i18n="cert1_meta" class="text-xs text-neutral-500 font-medium">EVTRA Academy · SKKNI No. 183/2016 Standard · March 2026</p>
+            <p data-i18n="cert1_desc" class="text-xs text-neutral-600 leading-relaxed pt-0.5">
               Completed competency-based training covering electronic correspondence, SOP development, digital archiving, and petty cash/financial reporting.
             </p>
           </div>
@@ -715,7 +730,7 @@
             <i data-lucide="award" class="w-4 h-4"></i>
           </div>
           <div class="flex-1 min-w-0 space-y-0.5">
-            <h4 class="font-bold text-xs sm:text-sm text-neutral-950">1st Place — M-One Telkomsel Coding Competition 2026</h4>
+            <h4 data-i18n="cert2_title" class="font-bold text-xs sm:text-sm text-neutral-950">1st Place — M-One Telkomsel Coding Competition 2026</h4>
             <p class="text-xs text-neutral-500 font-medium">M-One Solution & Telkomsel · 2026</p>
           </div>
         </div>
@@ -726,15 +741,15 @@
     <!-- ================= 9. CONTACT CARD ================= -->
     <section id="contact" class="pt-2">
       <div class="bg-white border border-neutral-200/90 rounded-3xl p-6 sm:p-10 text-center space-y-4 shadow-2xs">
-        <div class="inline-flex items-center px-3.5 py-1 rounded-full bg-neutral-950 text-white text-[11px] font-bold tracking-wider uppercase">
+        <div data-i18n="contact_badge" class="inline-flex items-center px-3.5 py-1 rounded-full bg-neutral-950 text-white text-[11px] font-bold tracking-wider uppercase">
           Contact
         </div>
         
-        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-950">
+        <h2 data-i18n="contact_title" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-950">
           Let's work together
         </h2>
         
-        <p class="text-xs sm:text-sm text-neutral-600 max-w-md mx-auto leading-relaxed">
+        <p data-i18n="contact_desc" class="text-xs sm:text-sm text-neutral-600 max-w-md mx-auto leading-relaxed">
           Have a project idea, WebGIS concept, or digital collaboration in mind? Feel free to reach out via Telegram or email.
         </p>
 
@@ -745,7 +760,7 @@
           </a>
           <button type="button" onclick="copyEmail()" class="px-5 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-900 text-xs font-bold transition-all flex items-center justify-center gap-2 border border-neutral-200">
             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-            <span id="copyBtnText">Copy Email</span>
+            <span id="copyBtnText" data-i18n="btn_copy_email">Copy Email</span>
           </button>
         </div>
       </div>
@@ -813,7 +828,7 @@
     <div class="p-4 border-b border-neutral-200 flex items-center justify-between bg-neutral-50">
       <div class="flex items-center gap-2">
         <i data-lucide="trophy" class="w-4 h-4 text-neutral-800"></i>
-        <h3 id="awardModalTitle" class="font-extrabold text-sm text-neutral-950">1st Place M-One Telkomsel 2026</h3>
+        <h3 id="awardModalTitle" data-i18n="modal_title" class="font-extrabold text-sm text-neutral-950">1st Place M-One Telkomsel 2026</h3>
       </div>
       <form method="dialog">
         <button type="submit" aria-label="Close" class="w-8 h-8 rounded-full bg-neutral-200/80 hover:bg-neutral-300 flex items-center justify-center text-neutral-700 transition-colors">
@@ -835,16 +850,16 @@
         <p>Pastikan file <code class="font-mono text-neutral-700">sertifikat_mone.pdf.webp</code> berada di dalam folder <code class="font-mono text-neutral-700">aset/</code>.</p>
       </div>
       <div class="mt-4 p-3.5 rounded-xl bg-neutral-50 border border-neutral-200 text-xs text-neutral-600 leading-relaxed">
-        <p class="font-bold text-neutral-950 mb-1">Project: TobiQuest — Sufyan Tsaury</p>
-        <p>M-One Telkomsel Coding Competition 2026: An innovative web-based learning platform for elementary students featuring Telkomsel Lite Mode (&lt;500 KB) and Web Speech AI Mentor.</p>
+        <p data-i18n="modal_proj_title" class="font-bold text-neutral-950 mb-1">Project: TobiQuest — Sufyan Tsaury</p>
+        <p data-i18n="modal_proj_desc">M-One Telkomsel Coding Competition 2026: An innovative web-based learning platform for elementary students featuring Telkomsel Lite Mode (&lt;500 KB) and Web Speech AI Mentor.</p>
       </div>
     </div>
     <div class="p-4 border-t border-neutral-200 flex gap-2">
-      <a href="https://tobiquest.vercel.app" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs text-center transition-colors">
+      <a href="https://tobiquest.vercel.app" target="_blank" rel="noopener noreferrer" data-i18n="modal_btn_open" class="flex-1 py-2.5 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs text-center transition-colors">
         Open Live TobiQuest
       </a>
       <form method="dialog">
-        <button type="submit" class="px-5 py-2.5 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-bold text-xs transition-colors">
+        <button type="submit" data-i18n="modal_btn_close" class="px-5 py-2.5 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-bold text-xs transition-colors">
           Close
         </button>
       </form>
@@ -852,10 +867,10 @@
   </dialog>
 
   <!-- Toast Notification Copy Email (Monochrome) -->
-  <div id="toast" class="fixed top-4 inset-x-4 sm:inset-x-auto sm:right-6 sm:top-6 z-50 flex justify-center sm:justify-end transform -translate-y-16 opacity-0 transition-all duration-300 pointer-events-none">
+  <div id="toast" class="fixed top-4 inset-x-4 sm:inset-x-auto sm:right-6 sm:top-16 z-50 flex justify-center sm:justify-end transform -translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="bg-neutral-950 text-white px-4 py-2.5 rounded-xl shadow-lg border border-neutral-800 flex items-center gap-2 text-xs font-semibold">
       <i data-lucide="check" class="w-4 h-4 text-neutral-300"></i>
-      <span>Email copied to clipboard!</span>
+      <span data-i18n="toast_copied">Email copied to clipboard!</span>
     </div>
   </div>
 
@@ -863,6 +878,179 @@
   <script>
     lucide.createIcons();
 
+    // ========================================================
+    // LANGUAGE SWITCHER (EN <-> ID)
+    // ========================================================
+    const translations = {
+      en: {
+        page_title: "Sufyan Tsaury - Web Developer & Digital Specialist",
+        hero_title: "Hi, I'm Sufyan",
+        hero_subtitle: "Tech Enthusiast in Sumedang, Indonesia",
+        hero_location: "Sumedang & Remote",
+        about_heading: "About",
+        about_body: "Combining a strong technical background in computer networking and modern web development (Next.js, React, Supabase) with meticulous precision in academic publishing. Dedicated to building integrated information systems, ultra-fast privacy-first Progressive Web Apps (PWA), interactive WebGIS mapping platforms, and structured academic documentation.",
+        exp_heading: "Work Experience",
+        exp1_role: "Freelance Web Developer",
+        exp1_date: "2025 - Present",
+        exp1_org: "Fullstack Web & Client-Side Solutions · Remote",
+        exp1_b1: "Architected and deployed high-performance modern web applications using Next.js 15, React 19, Supabase, and Tailwind CSS.",
+        exp1_b2: "Built the <strong>iLoveQyu</strong> Progressive Web App (PWA) with a <em>100% Client-Side</em> zero-server architecture ensuring absolute user privacy.",
+        exp1_b3: "Engineered interactive WebGIS digital map portals leveraging Leaflet.js and spatial demographic GeoJSON datasets.",
+        exp2_role: "Web Administrator & Lead Developer",
+        exp2_date: "2025 - Present",
+        exp2_org: "Class HK A Portal · UIN Siber Syekh Nurjati Cirebon",
+        exp2_b1: "Developed a centralized academic portal featuring real-time digital attendance tracking and dynamic lecture schedules.",
+        exp2_b2: "Organized and maintained digital course material repositories across 11 subjects powered by Supabase.",
+        exp3_role: "Academic Typesetting & Manuscript Specialist",
+        exp3_date: "2024 - Present",
+        exp3_org: "Course Modules, Textbooks & Academic Publishing",
+        exp3_b1: "Formatted, typeset, and structured academic textbooks (including <em>Educational Management</em>) for print and classroom delivery.",
+        exp3_b2: "Standardized academic citations, formal documentation layouts, and automated tables of contents following university guidelines.",
+        edu_heading: "Education",
+        edu1_date: "2025 - Present",
+        edu1_major: "Bachelor of Islamic Family Law (Ahwal Syakhshiyyah)",
+        edu2_major: "Computer and Network Engineering (TKJ)",
+        skills_heading: "Skills",
+        comp_heading: "Competitions",
+        comp_subtitle: "Milestones in M-One web development and coding competitions.",
+        comp1_title: "1st Place — M-One Telkomsel Coding Competition 2026",
+        comp1_badge: "1st Place",
+        comp1_meta: "Project: TobiQuest · M-One Solution & Telkomsel",
+        comp1_desc: "Awarded first place for engineering an interactive web-based learning platform for elementary school students featuring <em>Telkomsel Lite Mode (&lt;500 KB)</em> for remote 3T regions and real-time <em>Web Speech AI Mentor</em> guidance.",
+        btn_live_website: "Live Website",
+        btn_view_award: "View Award Credential",
+        proj_heading: "Selected Projects",
+        proj_subtitle: "A curated collection of web applications, document tools, and geospatial mapping platforms.",
+        proj1_desc: "Interactive elementary learning platform with AI Mentor...",
+        proj2_desc: "Integrated academic portal & digital attendance UIN SSC...",
+        proj3_desc: "Privacy-first client-side PWA for fast PDF processing...",
+        proj4_desc: "Interactive Leaflet.js spatial demography & GeoJSON map...",
+        proj5_desc: "Environmental & green spatial monitoring platform...",
+        cert_heading: "Certifications & Training",
+        cert_view_archive: "View Archive",
+        cert1_title: "Office Administration Competency Certification (16 JPL)",
+        cert1_meta: "EVTRA Academy · SKKNI No. 183/2016 Standard · March 2026",
+        cert1_desc: "Completed competency-based training covering electronic correspondence, SOP development, digital archiving, and petty cash/financial reporting.",
+        cert2_title: "1st Place — M-One Telkomsel Coding Competition 2026",
+        contact_badge: "Contact",
+        contact_title: "Let's work together",
+        contact_desc: "Have a project idea, WebGIS concept, or digital collaboration in mind? Feel free to reach out via Telegram or email.",
+        btn_copy_email: "Copy Email",
+        btn_copied: "Copied to clipboard ✓",
+        toast_copied: "Email copied to clipboard!",
+        modal_title: "1st Place M-One Telkomsel 2026",
+        modal_proj_title: "Project: TobiQuest — Sufyan Tsaury",
+        modal_proj_desc: "M-One Telkomsel Coding Competition 2026: An innovative web-based learning platform for elementary students featuring Telkomsel Lite Mode (<500 KB) and Web Speech AI Mentor.",
+        modal_btn_open: "Open Live TobiQuest",
+        modal_btn_close: "Close"
+      },
+      id: {
+        page_title: "Sufyan Tsaury - Web Developer & Spesialis Digital",
+        hero_title: "Halo, saya Sufyan",
+        hero_subtitle: "Penggiat Teknologi di Sumedang, Indonesia",
+        hero_location: "Sumedang & Remote",
+        about_heading: "Tentang",
+        about_body: "Memadukan latar belakang teknis yang kuat di bidang jaringan komputer dan pengembangan web modern (Next.js, React, Supabase) dengan ketelitian tinggi dalam publikasi akademik. Berdedikasi membangun sistem informasi terintegrasi, Progressive Web App (PWA) ultra-cepat yang mengutamakan privasi, platform pemetaan WebGIS interaktif, serta dokumentasi akademik terstruktur.",
+        exp_heading: "Pengalaman Kerja",
+        exp1_role: "Freelance Web Developer",
+        exp1_date: "2025 - Sekarang",
+        exp1_org: "Solusi Web Fullstack & Client-Side · Remote",
+        exp1_b1: "Merancang dan meluncurkan aplikasi web modern berperforma tinggi menggunakan Next.js 15, React 19, Supabase, dan Tailwind CSS.",
+        exp1_b2: "Membangun Progressive Web App (PWA) <strong>iLoveQyu</strong> dengan arsitektur <em>100% Client-Side</em> tanpa server yang menjamin privasi penuh pengguna.",
+        exp1_b3: "Mengembangkan portal peta digital WebGIS interaktif berbasis Leaflet.js dan dataset spasial demografi GeoJSON.",
+        exp2_role: "Administrator Web & Lead Developer",
+        exp2_date: "2025 - Sekarang",
+        exp2_org: "Portal Kelas HK A · UIN Siber Syekh Nurjati Cirebon",
+        exp2_b1: "Mengembangkan portal akademik terpusat dengan fitur presensi digital real-time dan jadwal perkuliahan dinamis.",
+        exp2_b2: "Mengelola dan memelihara repositori materi kuliah digital untuk 11 mata kuliah berbasis Supabase.",
+        exp3_role: "Spesialis Tata Letak & Naskah Akademik",
+        exp3_date: "2024 - Sekarang",
+        exp3_org: "Modul Kuliah, Buku Ajar & Publikasi Akademik",
+        exp3_b1: "Memformat, menata letak, dan menyusun buku ajar akademik (termasuk <em>Manajemen Pendidikan</em>) untuk kebutuhan cetak maupun perkuliahan.",
+        exp3_b2: "Menstandarkan sitasi akademik, tata letak dokumentasi formal, dan daftar isi otomatis sesuai pedoman universitas.",
+        edu_heading: "Pendidikan",
+        edu1_date: "2025 - Sekarang",
+        edu1_major: "S1 Hukum Keluarga Islam (Ahwal Syakhshiyyah)",
+        edu2_major: "Teknik Komputer dan Jaringan (TKJ)",
+        skills_heading: "Keahlian",
+        comp_heading: "Kompetisi",
+        comp_subtitle: "Pencapaian dalam kompetisi pengembangan web dan pemrograman M-One.",
+        comp1_title: "Juara 1 — M-One Telkomsel Coding Competition 2026",
+        comp1_badge: "Juara 1",
+        comp1_meta: "Proyek: TobiQuest · M-One Solution & Telkomsel",
+        comp1_desc: "Meraih juara pertama atas pengembangan platform belajar berbasis web interaktif untuk siswa SD dengan fitur <em>Telkomsel Lite Mode (&lt;500 KB)</em> untuk wilayah 3T dan panduan <em>Web Speech AI Mentor</em> real-time.",
+        btn_live_website: "Buka Website",
+        btn_view_award: "Lihat Sertifikat Juara",
+        proj_heading: "Proyek Pilihan",
+        proj_subtitle: "Kumpulan aplikasi web, utilitas dokumen, dan platform pemetaan geospasial.",
+        proj1_desc: "Platform belajar SD interaktif dengan AI Mentor...",
+        proj2_desc: "Portal akademik & presensi digital terpadu UIN SSC...",
+        proj3_desc: "PWA client-side ramah privasi untuk olah PDF cepat...",
+        proj4_desc: "Peta demografi spasial Leaflet.js & GeoJSON interaktif...",
+        proj5_desc: "Platform pemantauan lingkungan & ruang hijau spasial...",
+        cert_heading: "Sertifikasi & Pelatihan",
+        cert_view_archive: "Lihat Arsip",
+        cert1_title: "Sertifikasi Kompetensi Administrasi Perkantoran (16 JPL)",
+        cert1_meta: "EVTRA Academy · Standar SKKNI No. 183/2016 · Maret 2026",
+        cert1_desc: "Menyelesaikan pelatihan berbasis kompetensi yang mencakup korespondensi elektronik, penyusunan SOP, pengarsipan digital, serta pelaporan kas kecil dan keuangan.",
+        cert2_title: "Juara 1 — M-One Telkomsel Coding Competition 2026",
+        contact_badge: "Kontak",
+        contact_title: "Mari berkolaborasi",
+        contact_desc: "Punya ide proyek, konsep WebGIS, atau kolaborasi digital? Jangan ragu untuk menghubungi saya melalui Telegram atau email.",
+        btn_copy_email: "Salin Email",
+        btn_copied: "Berhasil disalin ✓",
+        toast_copied: "Email disalin ke clipboard!",
+        modal_title: "Juara 1 M-One Telkomsel 2026",
+        modal_proj_title: "Proyek: TobiQuest — Sufyan Tsaury",
+        modal_proj_desc: "M-One Telkomsel Coding Competition 2026: Platform belajar berbasis web inovatif untuk siswa SD dengan Telkomsel Lite Mode (<500 KB) dan Web Speech AI Mentor.",
+        modal_btn_open: "Buka TobiQuest Live",
+        modal_btn_close: "Tutup"
+      }
+    };
+
+    let currentLang = localStorage.getItem('portfolio_lang') || 'en';
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('portfolio_lang', lang);
+      document.documentElement.lang = lang;
+
+      const dict = translations[lang] || translations.en;
+      document.title = dict.page_title;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-html');
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+
+      const langLabel = document.getElementById('langLabel');
+      const langBtn = document.getElementById('langToggleBtn');
+      if (lang === 'en') {
+        langLabel.textContent = 'ID';
+        langBtn.setAttribute('aria-label', 'Switch language to Indonesian');
+        langBtn.setAttribute('title', 'Ganti ke Bahasa Indonesia');
+      } else {
+        langLabel.textContent = 'ENG';
+        langBtn.setAttribute('aria-label', 'Ganti bahasa ke Inggris');
+        langBtn.setAttribute('title', 'Switch to English');
+      }
+    }
+
+    function toggleLanguage() {
+      applyLanguage(currentLang === 'en' ? 'id' : 'en');
+    }
+
+    // Apply saved or default language on load
+    applyLanguage(currentLang);
+
+    // ========================================================
+    // MODAL & COPY EMAIL
+    // ========================================================
     const awardDialog = document.getElementById('awardModal');
 
     function openAwardModal() {
@@ -893,13 +1081,14 @@
       navigator.clipboard.writeText(email).then(() => {
         const btn = document.getElementById('copyBtnText');
         const toast = document.getElementById('toast');
+        const dict = translations[currentLang] || translations.en;
         
-        btn.textContent = 'Copied to clipboard ✓';
-        toast.classList.remove('-translate-y-16', 'opacity-0');
+        btn.textContent = dict.btn_copied;
+        toast.classList.remove('-translate-y-24', 'opacity-0');
         
         setTimeout(() => {
-          btn.textContent = 'Copy Email';
-          toast.classList.add('-translate-y-16', 'opacity-0');
+          btn.textContent = (translations[currentLang] || translations.en).btn_copy_email;
+          toast.classList.add('-translate-y-24', 'opacity-0');
         }, 2200);
       });
     }
